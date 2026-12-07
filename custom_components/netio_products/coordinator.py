@@ -11,6 +11,12 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:
+    # HA 2026.12+: connection problems log at info level via this subclass
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:  # Home Assistant < 2026.12
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[assignment,misc]
+
 from .api import (
     NetioAgent,
     NetioApiClient,
@@ -90,7 +96,7 @@ class NetioCoordinator(DataUpdateCoordinator[NetioDeviceState]):
         except NetioAuthError as err:
             raise ConfigEntryAuthFailed(f"Authentication failed: {err}") from err
         except NetioConnectionError as err:
-            raise UpdateFailed(f"Connection error: {err}") from err
+            raise UpdateFailedUnreachable(f"Connection error: {err}") from err
         except NetioApiError as err:
             raise UpdateFailed(f"API error: {err}") from err
 

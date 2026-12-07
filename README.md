@@ -1,5 +1,6 @@
 # NETIO for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/HA_Marketplace-Catalog-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Quality Scale](https://img.shields.io/badge/Quality_Scale-Silver-c0c0c0.svg)](https://developers.home-assistant.io/docs/core/integration-quality-scale/)
 [![Validate](https://github.com/FX6W9WZK/ha-netio/actions/workflows/validate.yaml/badge.svg)](https://github.com/FX6W9WZK/ha-netio/actions/workflows/validate.yaml)
@@ -7,6 +8,7 @@
 [![Built with Claude AI](https://img.shields.io/badge/Built_with-Claude_AI-D4A27F?logo=anthropic&logoColor=white)](https://www.anthropic.com/claude)
 
 [![Open your Home Assistant instance and show this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FX6W9WZK&repository=ha-netio&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
 Home Assistant custom integration for [NETIO](https://www.netio-products.com/) networked power sockets and PDUs.
 
@@ -49,6 +51,7 @@ The integration auto-detects metering support from the device's JSON API respons
    - Enable **JSON API** and **READ** (and **WRITE** for control)
    - Note the port and credentials
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -64,6 +67,7 @@ NETIO is part of the Marketplace catalog (Home Assistant 2026.11+):
 1. Copy `custom_components/netio_products` to your `config/custom_components/netio_products` directory
 2. Restart Home Assistant
 
+<!-- ha-marketplace:exclude-end -->
 ## Configuration
 
 ### Installation parameters

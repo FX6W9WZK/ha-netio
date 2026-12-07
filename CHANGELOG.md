@@ -400,6 +400,11 @@ icon: mdi:television
 - Config flow UI with auto-detection of NETIO devices (DHCP via MAC prefix `24:A4:2C`)
 - Support for all current and obsolete NETIO products with JSON API
 
+## 1.10.4
+- Connection errors now raise `UpdateFailedUnreachable` (HA 2026.12+): an unreachable device logs once at info level instead of as an error; API errors keep the previous behavior. Older cores fall back to `UpdateFailed`.
+- Manifest declares the new `connectivity` key (`network`)
+- README: installation section and badges are hidden in the Marketplace view
+
 ## 1.10.3
 - Fix a deprecation warning on HA 2026.12: the parent device info is no longer unpacked directly into the device registry (dict-style DeviceInfo access is deprecated, removal 2027.12)
 - Verified against HA 2026.12.0 (all 98 tests green)
