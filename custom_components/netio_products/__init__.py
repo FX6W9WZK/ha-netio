@@ -174,9 +174,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: NetioConfigEntry) -> boo
     # have via_device_id=null.
     from homeassistant.helpers import device_registry as dr
     dev_reg = dr.async_get(hass)
+    info = build_device_info(coordinator)
+    # DeviceInfo is a dataclass since HA 2026.11; unpacking it directly is
+    # deprecated (removal 2027.12). Older cores ship it as a plain dict.
+    info_kwargs = info.as_dict() if hasattr(info, "as_dict") else dict(info)
     parent = dev_reg.async_get_or_create(
         config_entry_id=entry.entry_id,
-        **build_device_info(coordinator),
+        **info_kwargs,
     )
     coordinator.parent_device_id = parent.id
 

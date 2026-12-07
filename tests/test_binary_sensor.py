@@ -11,6 +11,13 @@ from custom_components.netio_products.entity import NetioOutputEntity
 
 from .conftest import TEST_SERIAL, make_state
 
+def _di(info, key):
+    """Read a DeviceInfo field on both the dataclass (HA 2026.11+) and dict form."""
+    if hasattr(info, "as_dict"):
+        return getattr(info, key)
+    return info[key]
+
+
 
 def input_entity_id(hass, input_id: int) -> str | None:
     """Resolve a binary sensor entity id from its unique id."""
@@ -68,7 +75,18 @@ async def test_output_entity_without_parent_device(
     coordinator.parent_device_id = None
     entity = NetioOutputEntity(coordinator, 42)
     info = entity._attr_device_info
-    assert "via_device_id" not in info
+    # DeviceInfo is a dataclass since HA 2026.11; the `in` operator on it is
+    # deprecated (removal 2027.12). Unset fields read as UNDEFINED on the
+    # dataclass; on older cores DeviceInfo is a dict and getattr returns None.
+    value = getattr(info, "via_device_id", None)
+    if value is not None:
+        try:
+            # HA 2026.12+: UNDEFINED is deprecated in favour of Undefined
+            from homeassistant.helpers.typing import Undefined as undef
+        except ImportError:
+            from homeassistant.helpers.typing import UNDEFINED as undef
+
+        assert value is undef
     # Unknown output ids fall back to a generic name
-    assert info["name"] == "My NETIO Output 42"
-    assert info["identifiers"] == {(DOMAIN, f"{TEST_SERIAL}_output_42")}
+    assert _di(info, "name") == "My NETIO Output 42"
+    assert _di(info, "identifiers") == {(DOMAIN, f"{TEST_SERIAL}_output_42")}

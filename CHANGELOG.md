@@ -400,6 +400,10 @@ icon: mdi:television
 - Config flow UI with auto-detection of NETIO devices (DHCP via MAC prefix `24:A4:2C`)
 - Support for all current and obsolete NETIO products with JSON API
 
+## 1.10.3
+- Fix a deprecation warning on HA 2026.12: the parent device info is no longer unpacked directly into the device registry (dict-style DeviceInfo access is deprecated, removal 2027.12)
+- Verified against HA 2026.12.0 (all 98 tests green)
+
 ## 1.10.2
 - Marketplace release: README updated for the built-in Home Assistant Marketplace (replaces HACS since HA 2026.11), manifest `categories` key added
 - Verified against HA 2026.11.0 (full test suite green) — no functional changes
